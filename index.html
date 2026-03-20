@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Patterns Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Agent Patterns Showcase 🎭</h1>
+            <p class="tagline">"The most successful implementations weren't using complex frameworks"</p>
+            <p class="source">— Anthropic, "Building Effective AI Agents"</p>
+        </header>
+
+        <section class="intro">
+            <div class="principle-box">
+                <h2>Three Core Principles</h2>
+                <div class="principles">
+                    <div class="principle">
+                        <div class="principle-icon">✂️</div>
+                        <h3>1. Maintain Simplicity</h3>
+                        <p>Don't over-engineer. Start simple, add complexity only when needed.</p>
+                    </div>
+                    <div class="principle">
+                        <div class="principle-icon">🔍</div>
+                        <h3>2. Prioritize Transparency</h3>
+                        <p>Make agent reasoning visible. Users trust what they understand.</p>
+                    </div>
+                    <div class="principle">
+                        <div class="principle-icon">🛠️</div>
+                        <h3>3. Craft ACI</h3>
+                        <p>Invest in Agent-Computer Interface as much as HCI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="patterns">
+            <h2>Five Workflow Patterns</h2>
+            
+            <div class="pattern-card" id="prompt-chaining">
+                <div class="pattern-header">
+                    <span class="pattern-icon">🔗</span>
+                    <h3>Prompt Chaining</h3>
+                    <span class="pattern-tag">Sequential</span>
+                </div>
+                <div class="pattern-content">
+                    <p class="pattern-desc">Decomposes a task into a sequence of steps</p>
+                    <div class="pattern-diagram">
+                        <div class="step">Step 1</div>
+                        <div class="arrow">→</div>
+                        <div class="step">Step 2</div>
+                        <div class="arrow">→</div>
+                        <div class="step">Step 3</div>
+                    </div>
+                    <div class="pattern-when">
+                        <h4>When to Use</h4>
+                        <ul>
+                            <li>✅ Task can be cleanly decomposed into fixed subtasks</li>
+                            <li>✅ Sequential dependencies between steps</li>
+                            <li>✅ Clear success criteria for each step</li>
+                        </ul>
+                    </div>
+                    <div class="pattern-example">
+                        <h4>Example</h4>
+                        <code>
+                            Generate marketing copy → Translate to Spanish → Review for brand consistency
+                        </code>
+                    </div>
+                    <button class="pattern-btn" onclick="showPatternDemo('chaining')">See Demo</button>
+                </div>
+            </div>
+
+            <div class="pattern-card" id="routing">
+                <div class="pattern-header">
+                    <span class="pattern-icon">🛤️</span>
+                    <h3>Routing</h3>
+                    <span class="pattern-tag">Classification</span>
+                </div>
+                <div class="pattern-content">
+                    <p class="pattern-desc">Classifies input and directs to specialized followup task</p>
+                    <div class="pattern-diagram">
+                        <div class="step input">Input</div>
+                        <div class="arrow">→</div>
+                        <div class="step router">Router</div>
+                        <div class="arrow">→</div>
+                        <div class="step-parallel">
+                            <div class="step small">A</div>
+                            <div class="step small">B</div>
+                            <div class="step small">C</div>
+                        </div>
+                    </div>
+                    <div class="pattern-when">
+                        <h4>When to Use</h4>
+                        <ul>
+                            <li>✅ Distinct categories that are better handled separately</li>
+                            <li>✅ Different tasks for different inputs</li>
+                            <li>✅ Specialized processes for each category</li>
+                        </ul>
+                    </div>
+                    <div class="pattern-example">
+                        <h4>Example</h4>
+                        <code>
+                            Customer query → Classify (general/refund/technical) → Route to specialized process
+                        </code>
+                    </div>
+                    <button class="pattern-btn" onclick="showPatternDemo('routing')">See Demo</button>
+                </div>
+            </div>
+
+            <div class="pattern-card" id="parallelization">
+                <div class="pattern-header">
+                    <span class="pattern-icon">⚡</span>
+                    <h3>Parallelization</h3>
+                    <span class="pattern-tag">Concurrent</span>
+                </div>
+                <div class="pattern-content">
+                    <p class="pattern-desc">LLMs work simultaneously and outputs are aggregated</p>
+                    <div class="pattern-diagram">
+                        <div class="step input">Input</div>
+                        <div class="arrow">↓</div>
+                        <div class="step-parallel">
+                            <div class="step small">LLM 1</div>
+                            <div class="step small">LLM 2</div>
+                            <div class="step small">LLM 3</div>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="step">Aggregate</div>
+                    </div>
+                    <div class="pattern-when">
+                        <h4>When to Use</h4>
+                        <ul>
+                            <li>✅ Subtasks can be parallelized for speed</li>
+                            <li>✅ Multiple perspectives needed (voting)</li>
+                            <li>✅ Independent processing steps</li>
+                        </ul>
+                    </div>
+                    <div class="pattern-example">
+                        <h4>Example</h4>
+                        <code>
+                            Code review → Multiple reviewers check (security/performance/style) → Aggregate findings
+                        </code>
+                    </div>
+                    <button class="pattern-btn" onclick="showPatternDemo('parallel')">See Demo</button>
+                </div>
+            </div>
+
+            <div class="pattern-card" id="orchestrator">
+                <div class="pattern-header">
+                    <span class="pattern-icon">🎼</span>
+                    <h3>Orchestrator-Workers</h3>
+                    <span class="pattern-tag">Dynamic</span>
+                </div>
+                <div class="pattern-content">
+                    <p class="pattern-desc">Central LLM breaks down tasks, delegates to workers, synthesizes results</p>
+                    <div class="pattern-diagram">
+                        <div class="step orchestrator">Orchestrator</div>
+                        <div class="arrow">↓</div>
+                        <div class="step-parallel">
+                            <div class="step small">Worker 1</div>
+                            <div class="step small">Worker 2</div>
+                            <div class="step small">Worker 3</div>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="step orchestrator">Synthesize</div>
+                    </div>
+                    <div class="pattern-when">
+                        <h4>When to Use</h4>
+                        <ul>
+                            <li>✅ Can't predict subtasks needed (flexible, dynamic)</li>
+                            <li>✅ Complex, multi-step tasks</li>
+                            <li>✅ Need intelligent task decomposition</li>
+                        </ul>
+                    </div>
+                    <div class="pattern-example">
+                        <h4>Example</h4>
+                        <code>
+                            Complex coding task → Orchestrator breaks into files → Workers edit each file → Synthesize
+                        </code>
+                    </div>
+                    <button class="pattern-btn" onclick="showPatternDemo('orchestrator')">See Demo</button>
+                </div>
+            </div>
+
+            <div class="pattern-card" id="evaluator">
+                <div class="pattern-header">
+                    <span class="pattern-icon">🔄</span>
+                    <h3>Evaluator-Optimizer</h3>
+                    <span class="pattern-tag">Iterative</span>
+                </div>
+                <div class="pattern-content">
+                    <p class="pattern-desc">One LLM generates response, another provides evaluation and feedback in a loop</p>
+                    <div class="pattern-diagram">
+                        <div class="loop">
+                            <div class="step">Generate</div>
+                            <div class="arrow">→</div>
+                            <div class="step">Evaluate</div>
+                            <div class="arrow">→</div>
+                            <div class="step">Feedback</div>
+                            <div class="arrow">↺</div>
+                        </div>
+                    </div>
+                    <div class="pattern-when">
+                        <h4>When to Use</h4>
+                        <ul>
+                            <li>✅ Clear evaluation criteria</li>
+                            <li>✅ Iterative refinement adds value</li>
+                            <li>✅ Quality > Speed</li>
+                        </ul>
+                    </div>
+                    <div class="pattern-example">
+                        <h4>Example</h4>
+                        <code>
+                            Generate translation → Evaluate for nuance → Provide feedback → Refine → Repeat
+                        </code>
+                    </div>
+                    <button class="pattern-btn" onclick="showPatternDemo('evaluator')">See Demo</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison">
+            <h2>Workflows vs Agents</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Workflows</th>
+                            <th>Agents</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Control</strong></td>
+                            <td>Predefined code paths</td>
+                            <td>Dynamic model-driven</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Use Case</strong></td>
+                            <td>Well-defined tasks</td>
+                            <td>Open-ended problems</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Predictability</strong></td>
+                            <td>✅ High</td>
+                            <td>⚠️ Lower</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flexibility</strong></td>
+                            <td>⚠️ Lower</td>
+                            <td>✅ High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost/Latency</strong></td>
+                            <td>✅ Lower</td>
+                            <td>⚠️ Higher</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="architecture">
+            <h2>Three-Layer Architecture (Agno Pattern)</h2>
+            <div class="architecture-diagram">
+                <div class="layer control">
+                    <h3>Control Plane (AgentOS UI)</h3>
+                    <p>Test, Monitor, Manage your agents</p>
+                </div>
+                <div class="layer runtime">
+                    <h3>Runtime (FastAPI)</h3>
+                    <p>Stateless, Horizontally Scalable, Per-User Isolation</p>
+                </div>
+                <div class="layer framework">
+                    <h3>Framework</h3>
+                    <p>Agents + Teams + Workflows + Memory + Knowledge + Guardrails</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Based on <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank">"Building Effective AI Agents"</a> by Anthropic</p>
+            <p>
+                <a href="https://github.com/robertsong2019/ai-agent-patterns-showcase">GitHub</a> •
+                <a href="https://robertsong2019.github.io">More Projects</a>
+            </p>
+        </footer>
+    </div>
+
+    <div id="demo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="demo-content"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
